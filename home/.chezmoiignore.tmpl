@@ -31,6 +31,9 @@
 .config/flint
 .config/flint/**
 {{- end }}
+{{- if or (eq .profile "server") (not (dig "exaApiKey" "" .secrets)) }}
+.claude.json
+{{- end }}
 {{- if eq .chezmoi.os "darwin" }}
 .bash_profile
 .bashrc

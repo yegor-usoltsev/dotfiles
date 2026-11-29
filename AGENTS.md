@@ -20,7 +20,9 @@ macOS uses `workstation`; Linux accepts only `server` or `devbox`. New targets e
 
 Never commit secrets, private keys or generated configuration. Never put secrets in argv. Shell scripts read them at runtime with `"$CHEZMOI_EXECUTABLE" --config "$CHEZMOI_CONFIG_FILE" dump-config`; modify scripts use rendered constants below. Docker registry logins on Linux belong to Ansible.
 
-GitHub's shared token needs `repo`, `read:org`, `workflow` and `read:packages`. Ansible maps `{github,gitea,drone,docker,flint}_cli_token` to the corresponding `<service>Token`, `ai_router_api_key` to `aiRouterApiKey`, and `cloudflare_account_id`/`cloudflare_api_token` to `cloudflareAccountId`/`cloudflareApiToken`. Bitwarden service tokens use `fleet-cli`; ai-router uses `API Key 1`, and Cloudflare uses `Account ID`/`API Token`. New GitHub/Gitea tokens use the label `fleet-cli`.
+GitHub's shared token needs `repo`, `read:org`, `workflow` and `read:packages`. Ansible maps `{github,gitea,drone,docker,flint}_cli_token` to the corresponding `<service>Token`, `ai_router_api_key` to `aiRouterApiKey`, `exa_api_key` to `exaApiKey`, and `cloudflare_account_id`/`cloudflare_api_token` to `cloudflareAccountId`/`cloudflareApiToken`. Bitwarden service tokens use `fleet-cli`; ai-router uses `API Key 1`, `exa.ai (search)` uses `API Key`, and Cloudflare uses `Account ID`/`API Token`. New GitHub/Gitea tokens use the label `fleet-cli`.
+
+Exa MCP uses `x-api-key` without `?login`. Claude Code reads user-scoped MCP entries from `~/.claude.json`, not `~/.claude/settings.json`.
 
 Provision `gt` with `gt auth login --host https://gitea.usoltsev.xyz --with-token --credential-store file` after mise installs it: it needs no keyring or prompt, and `--with-token` leaves Git's separately managed credential helper alone. Verify with `gt auth status --verify`.
 
