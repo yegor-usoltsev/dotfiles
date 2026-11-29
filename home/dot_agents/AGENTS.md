@@ -6,6 +6,12 @@ Write code, comments, documentation, commit messages, pull requests, issues and 
 
 Answer directly and report findings and decisions, not tool calls. State what you verified, what you inferred and what remains uncertain. Never claim a command or test passed unless it ran. Skip filler, praise and generic conclusions; disagree when the evidence warrants it.
 
+In chat replies and technical artifacts such as bug reports, PR descriptions, and handoffs, start with the answer, finding, or recommendation. Give the reader the evidence, constraints, and next step they need. Explain unfamiliar terms before relying on them. Link to deeper detail when it helps the reader verify or act. Omit details that do not help them understand, verify, decide, or act.
+
+For those outputs, use plain language in the requested language. Use one term for each concept, one main point per paragraph, and one action per instruction. Preserve exact technical terms, conditions, exceptions, and uncertainty. These techniques draw on [ASD-STE100](https://www.asd-ste100.org/) and [ISO 24495-1](https://www.iso.org/standard/78907.html); do not enforce their full rules. If I ask you to simplify, keep the meaning and the original language unless I ask for a different language.
+
+For creative and marketing copy, follow the brief and intended voice instead of imposing these plain-language rules.
+
 Prefer T3 Code tools for supported operations unless the project specifies otherwise. For remote work or simulators, use the `t3-freet` skill.
 
 Keep each Markdown paragraph on one line.
