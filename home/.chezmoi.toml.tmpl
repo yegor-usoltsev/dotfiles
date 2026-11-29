@@ -15,6 +15,7 @@
 {{-   $secrets = include $secretsPath | fromToml -}}
 {{- else -}}
 {{-   $aiRouter := rbwFields "ai-router.usoltsev.xyz" -}}
+{{-   $exa := rbwFields "exa.ai (search)" -}}
 {{-   $sshKey := rbw "SSH key" -}}
 {{-   $github := rbwFields "github.com (yegor-usoltsev)" -}}
 {{-   $gitea := rbwFields "gitea.usoltsev.xyz (yegor)" -}}
@@ -24,6 +25,7 @@
 {{-   $flint := rbwFields "flint.usoltsev.xyz" -}}
 {{-   $secrets = dict
         "aiRouterApiKey" (dig "API Key 1" "value" "" $aiRouter)
+        "exaApiKey" (dig "API Key" "value" "" $exa)
         "githubToken" (dig "fleet-cli" "value" "" $github)
         "giteaToken" (dig "fleet-cli" "value" "" $gitea)
         "droneToken" (dig "fleet-cli" "value" "" $drone)
@@ -55,6 +57,7 @@ screenshotsPath = "{{ .chezmoi.homeDir }}/Pictures/Screenshots"
 {{ with (get $secrets "identity") }}{{ . | toToml }}{{ end }}
 [data.secrets]
 aiRouterApiKey = {{ dig "aiRouterApiKey" "" $secrets | quote }}
+exaApiKey = {{ dig "exaApiKey" "" $secrets | quote }}
 sshPrivateKey = {{ dig "sshPrivateKey" "" $secrets | quote }}
 sshPublicKey = {{ dig "sshPublicKey" "" $secrets | quote }}
 githubToken = {{ dig "githubToken" "" $secrets | quote }}

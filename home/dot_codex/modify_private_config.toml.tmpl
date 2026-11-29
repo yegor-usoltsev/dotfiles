@@ -5,6 +5,7 @@ import sys
 import tomlkit
 
 ai_router_api_key = {{ dig "aiRouterApiKey" "" .secrets | toJson }}
+exa_api_key = {{ dig "exaApiKey" "" .secrets | toJson }}
 
 
 def child(parent, key):
@@ -80,5 +81,11 @@ if ai_router_api_key:
 elif config.get("model_provider") == "ai-router":
     del config["model_provider"]
     config.get("model_providers", {}).pop("ai-router", None)
+
+if exa_api_key:
+    child(config, "mcp_servers")["exa"] = {
+        "url": "https://mcp.exa.ai/mcp",
+        "http_headers": {"x-api-key": exa_api_key},
+    }
 
 sys.stdout.write(tomlkit.dumps(config))
