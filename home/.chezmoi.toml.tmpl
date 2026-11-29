@@ -15,10 +15,7 @@
 {{-   $secrets = include $secretsPath | fromToml -}}
 {{- else -}}
 {{-   $aiRouter := rbwFields "ai-router.usoltsev.xyz" -}}
-{{-   $exa := dict -}}
-{{-   if and (ne $profile "server") (has "exa.ai (search)" (output "rbw" "list" | trim | splitList "\n")) -}}
-{{-     $exa = rbwFields "exa.ai (search)" -}}
-{{-   end -}}
+{{-   $exa := rbwFields "exa.ai (search)" -}}
 {{-   $sshKey := rbw "SSH key" -}}
 {{-   $github := rbwFields "github.com (yegor-usoltsev)" -}}
 {{-   $gitea := rbwFields "gitea.usoltsev.xyz (yegor)" -}}
