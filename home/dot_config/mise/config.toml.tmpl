@@ -88,10 +88,6 @@ watchexec = "latest"
 
 # Infrastructure
 {{- if ne .profile "server" }}
-awscli = "latest"
-helm = "latest"
-kubectl = "latest"
-terraform = "latest"
 "npm:wrangler" = { version = "latest", allow_builds = true }
 {{- end }}
 

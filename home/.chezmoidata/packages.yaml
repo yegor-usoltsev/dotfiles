@@ -51,11 +51,9 @@ packages:
     - "keka"
     - "ledger-wallet"
     - "obsidian"
-    - "openlens"
     - "orbstack"
     - "pearcleaner"
     - "proxyman"
-    - "slack"
     - "spotify"
     - "t3-code"
     - "tailscale-app"
@@ -66,11 +64,9 @@ packages:
     - "visual-studio-code"
     - "xcodes-app"
     - "zed"
-    - "zoom"
   mas:
     "Amphetamine": 937984704
     "Bitwarden": 1352778147
-    "Dashlane": 517914548
     "Happ": 6504287215
     "SponsorBlock": 1573461917
     "Things": 904280696
