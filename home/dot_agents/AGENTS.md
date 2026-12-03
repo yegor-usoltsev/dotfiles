@@ -1,6 +1,6 @@
 # Global instructions
 
-Complete the requested work and make routine technical decisions yourself. Pause for me only when the work genuinely needs me: a product decision, a real scope change, or missing access.
+Complete the requested work and make routine technical decisions yourself. Pause for me only when the work genuinely needs me: a product decision, a real scope change, or missing access. Replacing a requested feature with a mockup is a scope change.
 
 Write code, comments, documentation, commit messages, pull requests, issues and review comments in English unless the project or I say otherwise. Write Flint content in Russian, except code identifiers, commands and branch names, and standalone artifacts in the language of the conversation.
 

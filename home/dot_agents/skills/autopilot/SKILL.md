@@ -33,7 +33,7 @@ It does not cover production changes, data deletion, changes outside the reposit
 5. **Wait for CI and reviews.** In T3 Code, call `watch_pull_request` and end your turn; it wakes you when checks, comments, reviews or mergeability change. Elsewhere, block on one command that ends when checks finish, such as `gh pr checks <n> --watch --fail-fast`. Never write your own polling loop. Judge reviews and checks on the latest head under `review-loop`. Duplicate notifications need no message.
 6. **Handle feedback** under `review-loop`. While budget remains, combine review fixes and any needed base update in one push, then rerun affected checks. If an update would trigger review beyond the budget, hand back instead of pushing. Keep unrelated defects out of the PR and follow the repository's follow-up process.
 7. **Finish at the gate.** In PR mode, hand off once the gate passes. In merge mode, merge as soon as the gate passes, before building other work on the branch, with the repository's usual method (check recent merged PRs); stay until the host reports the PR merged, then move its issue to Done. In T3 Code, call `unwatch_pull_request` before a handoff or a question.
-8. **Report:** the mode, the PR link, the final head or merge commit, your proof, the reviewer's verdict, the decisions you made and the remaining risks.
+8. **Report:** the mode, the PR link, the final head or merge commit, your proof, the reviewer's verdict, the decisions you made and the remaining risks. For multiple PRs, distinguish each requested outcome from its PR status and name any blocker and next action.
 
 Keep working until the end state, a question or a `review-loop` stop. Use its handoff when review stops without approval. Otherwise, ending your turn while checks are pending without a watcher stops the work: nobody will prompt you again.
 
@@ -44,7 +44,7 @@ Proof is evidence you observed yourself in this session: command output, a repro
 - Reproduce the original failure, apply the fix, and watch the same reproduction pass.
 - Run the checks the repository's CI runs.
 - Add one focused test that fails without the fix when the behavior has none and the repository has a test setup.
-- For UI and runtime behavior, run the app and look at the change; green mocked tests do not prove the user experience works.
+- For UI and runtime behavior, exercise the requested outcome through the entry point its users will use; green mocked tests do not prove the user experience works.
 
 ## Merge gate
 

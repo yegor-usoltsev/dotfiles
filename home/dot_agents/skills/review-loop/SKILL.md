@@ -69,7 +69,7 @@ An autonomous review-and-fix loop has at most three rounds, or a stricter reposi
 
 Count each new pass started by a push, manual rerun or delegate. Parallel reviews of the same head count as one round; wait for active reviewers and address their findings together before pushing fixes. Notifications, comment edits and duplicate verdicts do not count.
 
-Keep a durable task handoff accessible to the next owner. Record the round and head when it starts, then add the verdict when it finishes. Include delegate passes that do not appear on the PR. On wake-up or takeover, recover the count from the handoff and the PR's review and check history. If you cannot establish that budget remains, hand back.
+Keep a durable task handoff accessible to the next owner. Record the round and head when it starts, then add the verdict when it finishes. Include delegate passes that do not appear on the PR. If the user requires a named skill, verify in the delegate’s activity that it ran to completion on the intended diff; the brief alone is not evidence. On wake-up or takeover, recover the count from the handoff and the PR's review and check history. If you cannot establish that budget remains, hand back.
 
 Check the budget before requesting a review or making any push that would trigger one, including CI fixes and base updates. Do not work around a reviewer's pause or cap with a bot command, UI rerun, different reviewer or replacement PR. A manual restart after a pause needs explicit user authorization even if budget remains.
 
