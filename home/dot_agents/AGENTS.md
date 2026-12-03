@@ -20,7 +20,7 @@ Comment only intent or constraints the code cannot express; delete stale comment
 
 Never use `git stash`. Before changing a repository, `git fetch` and fast-forward the current branch when its tree is clean, without resetting or rebasing local work; skip this for read-only tasks.
 
-When I ask to review a plan first, present it and end the turn; implement only after I approve.
+When I ask to review a plan first, present it and end the turn; implement only after I approve. A plan for a later `/goal` is not a request to start it.
 
 Keep plans and handoffs in the repository's plans folder when it has one. /tmp is only for scratch.
 
