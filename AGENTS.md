@@ -83,7 +83,7 @@ Homebrew/apt own bootstrap prerequisites, native libraries and system integratio
 - Ubuntu yq is a different program from mikefarah/yq. Keep distro htop/tmux when Ubuntu Server or Raspberry Pi metapackages require them.
 - `github:userdocs/iperf3-static` needs explicit `asset_pattern` and `bin` on `linux-arm64`.
 - Linux ARM64 uses Playwright Chromium; Chrome for Testing lacks that build. Only that platform receives `.agent-browser/config.json`. Ansible supplies Linux browser libraries and AppArmor user-namespace permissions.
-- T3 probes Android SDK paths in non-interactive SSH sessions. The devbox `.zshenv` exports mise's SDK when no custom SDK is selected; `update-mobile-sdk` refreshes mise shims after the Android CLI installs the emulator and platform tools. AVDs and their system images are separate from that SDK tool update.
+- T3 probes Android SDK paths in non-interactive SSH sessions. The devbox `.zshenv` exports mise's SDK when no custom SDK is selected. `update-mobile-sdk` installs images referenced by existing Android virtual devices (AVDs) into a replacement SDK, without creating or changing device profiles. It refreshes mise shims after the Android CLI installs the emulator and platform tools.
 
 ## Agent configuration
 
