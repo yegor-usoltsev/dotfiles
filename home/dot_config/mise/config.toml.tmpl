@@ -111,9 +111,12 @@ yt-dlp = "latest"
 
 # Coding tools; allow dependency builds needed by native binaries.
 {{- if ne .profile "server" }}
-"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
 "npm:@openai/codex" = { version = "latest", allow_builds = true }
-opencode = "latest"
+{{- if eq .profile "devbox" }}
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
+"aqua:google-antigravity/antigravity-cli" = "latest"
+"npm:@opencode/cli" = { version = "latest", allow_builds = true }
+{{- end }}
 "npm:agent-browser" = { version = "latest", allow_builds = true }
 "npm:agent-device" = { version = "latest", allow_builds = true }
 {{- if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "arm64") }}
@@ -125,6 +128,16 @@ opencode = "latest"
 # zsh completions until it is listed in .chezmoitemplates/mise-completions-registry;
 # AGENTS.md explains the overlay.
 "aqua:alltuner/mise-completions-sync" = "latest"
+
+{{- if eq .profile "devbox" }}
+
+[env]
+AGY_CLI_DISABLE_AUTO_UPDATE = "true"
+{{- if includeTemplate "agentarium-router-enabled" . }}
+# Keep the gateway launcher ahead of mise's raw agy binary in login shells.
+_.path = ["~/.local/bin"]
+{{- end }}
+{{- end }}
 
 [hooks]
 # --new-only reads MISE_INSTALLED_TOOLS and regenerates completions for the

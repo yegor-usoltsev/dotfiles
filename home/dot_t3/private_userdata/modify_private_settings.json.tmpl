@@ -15,8 +15,9 @@ def child(parent, key):
 source = sys.stdin.read()
 
 settings = json.loads(source.strip() or "{}") or {}
+settings.setdefault("addProjectBaseDirectory", "~/dev")
+settings.setdefault("linkedEnvironmentsEnabled", True)
 settings.update(
-    addProjectBaseDirectory="~/dev",  # Default folder for new projects
     autoResumeLimitedThreads=True,  # Resume threads after usage limits reset
     branchNamingMode="semantic",  # Name branches after the task
     defaultAutoPull=True,  # Keep the default branch current when the checkout is clean
@@ -24,7 +25,6 @@ settings.update(
     enableAgentDeviceAccess=True,  # Let agents drive simulators and emulators
     enableDeviceSupport=True,  # Show the device panel
     idleCompaction="beforeCacheExpires",  # Compact idle threads before the prompt cache expires
-    linkedEnvironmentsEnabled=True,  # Let agents on one machine delegate to the others
     pullRequestMergeMethod="squash",  # Merge pull requests as one commit
     removeAgentCreditsOnMerge=True,  # Drop agent credit lines from merge and squash messages
     sidebarAutoSettleAfterDays=None,  # Never settle idle threads in the sidebar
@@ -40,5 +40,23 @@ storage_cleanup.update(
     worktreeSettledAfterDays=8,  # Delete worktrees of settled threads after 8 days
     worktreeUnchanged=True,  # Also delete worktrees without changes
 )
+
+{{ if includeTemplate "agentarium-router-enabled" . -}}
+settings.setdefault("defaultRuntimeMode", "full-access")
+providers = child(settings, "providerInstances")
+shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
+for name, binary in {"claudeAgent": "claude", "codex": "codex"}.items():
+    provider = child(providers, name)
+    provider.update(driver=name, enabled=True)
+    child(provider, "config")["binaryPath"] = f"{shims}/{binary}"
+
+agent = child(providers, "antigravity")
+agent.update(driver="antigravity", enabled=True)
+child(agent, "config").update(
+    binaryPath={{ joinPath .chezmoi.homeDir ".local" "bin" "agy" | toJson }},
+    authMethod="gemini-api-key",
+    apiKey={{ dig "aiRouterApiKey" "" .secrets | toJson }},
+)
+{{ end -}}
 
 print(json.dumps(settings, indent=2, ensure_ascii=False))

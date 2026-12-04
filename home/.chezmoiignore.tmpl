@@ -31,8 +31,17 @@
 .config/flint
 .config/flint/**
 {{- end }}
-{{- if or (eq .profile "server") (not (dig "exaApiKey" "" .secrets)) }}
+{{- if or (ne .profile "devbox") (not (dig "exaApiKey" "" .secrets)) }}
 .claude.json
+{{- end }}
+{{- if ne .profile "devbox" }}
+.claude
+.claude/**
+{{- end }}
+{{- if not (includeTemplate "agentarium-router-enabled" .) }}
+.gemini
+.gemini/**
+.local/bin/agy
 {{- end }}
 {{- if eq .chezmoi.os "darwin" }}
 .bash_profile
@@ -70,8 +79,6 @@ Library/**
 .ssh/id_ed25519.pub
 .agents
 .agents/**
-.claude
-.claude/**
 .codex
 .codex/**
 .chezmoiscripts/20-agent-browser.sh

@@ -56,6 +56,7 @@ screenshotsPath = "{{ .chezmoi.homeDir }}/Pictures/Screenshots"
 
 {{ with (get $secrets "identity") }}{{ . | toToml }}{{ end }}
 [data.secrets]
+aiRouterUrl = {{ dig "aiRouterUrl" "" $secrets | quote }}
 aiRouterApiKey = {{ dig "aiRouterApiKey" "" $secrets | quote }}
 exaApiKey = {{ dig "exaApiKey" "" $secrets | quote }}
 sshPrivateKey = {{ dig "sshPrivateKey" "" $secrets | quote }}

@@ -44,8 +44,13 @@ env["CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL"] = "1"  # Do not auto
 env["DISABLE_AUTOUPDATER"] = "1"  # mise updates Claude Code
 env["DISABLE_ERROR_REPORTING"] = "1"  # No crash reports to Anthropic
 
+{{ if includeTemplate "agentarium-router-enabled" . -}}
+env["ANTHROPIC_BASE_URL"] = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
+env["ANTHROPIC_AUTH_TOKEN"] = {{ dig "aiRouterApiKey" "" .secrets | toJson }}
+{{ else -}}
 if env.get("ANTHROPIC_BASE_URL") == "https://ai-router.usoltsev.xyz":
     del env["ANTHROPIC_BASE_URL"]
     env.pop("ANTHROPIC_AUTH_TOKEN", None)
+{{ end -}}
 
 print(json.dumps(settings, indent=2, ensure_ascii=False))

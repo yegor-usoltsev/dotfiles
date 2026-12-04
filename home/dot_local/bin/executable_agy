@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+agy=$("$HOME/.local/bin/mise" which --tool aqua:google-antigravity/antigravity-cli agy)
+jq="$HOME/.local/share/mise/shims/jq"
+config=$("$HOME/.local/bin/chezmoi" dump-config --format=json)
+GOOGLE_GEMINI_BASE_URL=$("$jq" -er '.data.secrets.aiRouterUrl | strings | select(length > 0) | rtrimstr("/")' <<<"$config")
+GEMINI_API_KEY=$("$jq" -er '.data.secrets.aiRouterApiKey | strings | select(length > 0)' <<<"$config")
+export GOOGLE_GEMINI_BASE_URL GEMINI_API_KEY
+export AGY_CLI_DISABLE_AUTO_UPDATE=true
+
+exec "$agy" "$@"

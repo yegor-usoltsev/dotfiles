@@ -6,6 +6,15 @@ import tomlkit
 
 ai_router_api_key = {{ dig "aiRouterApiKey" "" .secrets | toJson }}
 exa_api_key = {{ dig "exaApiKey" "" .secrets | toJson }}
+{{ if includeTemplate "agentarium-router-enabled" . -}}
+ai_router_url = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
+ai_router_id = "agentarium"
+ai_router_name = "Agentarium"
+{{ else -}}
+ai_router_url = "https://ai-router.usoltsev.xyz"
+ai_router_id = "ai-router"
+ai_router_name = "ai-router"
+{{ end }}
 
 
 def child(parent, key):
@@ -69,18 +78,18 @@ tui.update(
 
 # Without a key Codex falls back to its own login.
 if ai_router_api_key:
-    config["model_provider"] = "ai-router"
+    config["model_provider"] = ai_router_id
     model_providers = child(config, "model_providers")
-    ai_router = child(model_providers, "ai-router")
+    ai_router = child(model_providers, ai_router_id)
     ai_router.update(
-        name="ai-router",
-        base_url="https://ai-router.usoltsev.xyz/v1",
+        name=ai_router_name,
+        base_url=f"{ai_router_url}/v1",
         wire_api="responses",
         experimental_bearer_token=ai_router_api_key,
     )
-elif config.get("model_provider") == "ai-router":
+elif config.get("model_provider") == ai_router_id:
     del config["model_provider"]
-    config.get("model_providers", {}).pop("ai-router", None)
+    config.get("model_providers", {}).pop(ai_router_id, None)
 
 if exa_api_key:
     child(config, "mcp_servers")["exa"] = {

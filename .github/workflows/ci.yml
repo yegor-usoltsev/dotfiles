@@ -53,8 +53,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cache" "$RUNNER_TEMP/state"
           for secrets in empty filled; do
             secret=
+            router_url=
             if [ "$secrets" = filled ]; then
               secret=placeholder
+              if [ "$PROFILE" = devbox ]; then
+                router_url=https://router.example.test
+              fi
             fi
             cat > "$RUNNER_TEMP/chezmoi-$secrets.toml" <<EOF
           [hooks.read-source-state.pre]
@@ -66,6 +70,7 @@ jobs:
           screenshotsPath = "/tmp/Screenshots"
 
           [data.secrets]
+          aiRouterUrl = "$router_url"
           aiRouterApiKey = "$secret"
           sshPrivateKey = "$secret"
           sshPublicKey = "$secret"
@@ -113,6 +118,13 @@ jobs:
                 test ! -e "$test_home/$target"
               done
             fi
+            for target in .gemini/antigravity-cli/settings.json .local/bin/agy; do
+              if [ "$PROFILE" = devbox ] && [ "$secrets" = filled ]; then
+                test -f "$test_home/$target"
+              else
+                test ! -e "$test_home/$target"
+              fi
+            done
             credentials=(.config/git/github.credentials .config/git/gitea.credentials .npmrc .netrc)
             if [ "$PROFILE" != server ]; then
               credentials+=(.config/mise/github_tokens.toml .cargo/credentials.toml .m2/settings.xml .gradle/gradle.properties)

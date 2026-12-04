@@ -55,11 +55,13 @@ step "chezmoi" chezmoi_binary
 step "mise" "$HOME/.local/bin/mise" self-update
 
 # Rewriting this script mid-run is safe: chezmoi renames a temporary copy over
-# the target, so the running shell keeps reading the inode it opened. The
-# variable makes the prerequisite hook fetch the latest modify_ script packages.
-# --force overwrites targets edited since chezmoi last wrote them instead of
-# asking.
-step "dotfiles" env CHEZMOI_UV_REFRESH=1 "$HOME/.local/bin/chezmoi" update --force
+# the target, so the running shell keeps reading the inode it opened.
+dotfiles() {
+	local chezmoi="$HOME/.local/bin/chezmoi"
+	"$chezmoi" git -- pull --ff-only
+	CHEZMOI_UV_REFRESH=1 "$chezmoi" apply --force
+}
+step "dotfiles" dotfiles
 
 step "mise tools" "$HOME/.local/bin/mise" upgrade
 {{- if ne .profile "server" }}

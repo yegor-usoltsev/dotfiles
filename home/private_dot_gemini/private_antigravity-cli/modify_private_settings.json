@@ -1,0 +1,14 @@
+#!/usr/bin/env -S uv run --quiet --no-project --no-managed-python --offline --script
+import json
+import sys
+
+settings = json.loads(sys.stdin.read().strip() or "{}") or {}
+settings.update(
+    agentMode="accept-edits",  # Auto enables the sandbox regardless of enableTerminalSandbox.
+    allowNonWorkspaceAccess=True,
+    artifactReviewPolicy="always-proceed",
+    enableTerminalSandbox=False,
+    modelProvider="gemini",
+    toolPermission="always-proceed",
+)
+print(json.dumps(settings, indent=2, ensure_ascii=False))
