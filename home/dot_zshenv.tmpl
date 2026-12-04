@@ -8,6 +8,22 @@ path=("$HOME/.local/bin" $path)
 if command -v mise >/dev/null 2>&1; then
 	eval "$(mise activate zsh --shims)"
 fi
+{{- if eq .profile "devbox" }}
+
+# The T3 SSH device probe needs the SDK even without interactive mise activation.
+android_sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+if [[ -z "$android_sdk" ]]; then
+	mise_data=${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}
+	android_sdk="$mise_data/installs/android-sdk/latest"
+	unset mise_data
+fi
+if [[ -d "$android_sdk" ]]; then
+	export ANDROID_HOME="$android_sdk"
+	export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$android_sdk}"
+	path=("$android_sdk/platform-tools" "$android_sdk/emulator" $path)
+fi
+unset android_sdk
+{{- end }}
 
 if [ -f "$HOME/.config/shell/credentials.sh" ]; then
 	. "$HOME/.config/shell/credentials.sh"

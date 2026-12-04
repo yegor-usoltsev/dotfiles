@@ -25,6 +25,8 @@ android sdk install cmdline-tools/latest platform-tools emulator \
 	"$(latest platforms 'android-[0-9]+(\.[0-9]+)?')" \
 	"$(latest build-tools '[0-9]+\.[0-9]+\.[0-9]+')"
 android sdk update
+# The SDK manager adds executables after mise installs the command-line tools.
+mise reshim
 success "Android SDK updated"
 {{- if eq .chezmoi.os "darwin" }}
 
