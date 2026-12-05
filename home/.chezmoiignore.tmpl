@@ -41,7 +41,6 @@
 {{- if not (includeTemplate "agentarium-router-enabled" .) }}
 .gemini
 .gemini/**
-.local/bin/agy
 {{- end }}
 {{- if eq .chezmoi.os "darwin" }}
 .bash_profile

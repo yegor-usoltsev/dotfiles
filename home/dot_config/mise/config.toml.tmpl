@@ -133,10 +133,6 @@ yt-dlp = "latest"
 
 [env]
 AGY_CLI_DISABLE_AUTO_UPDATE = "true"
-{{- if includeTemplate "agentarium-router-enabled" . }}
-# Keep the gateway launcher ahead of mise's raw agy binary in login shells.
-_.path = ["~/.local/bin"]
-{{- end }}
 {{- end }}
 
 [hooks]

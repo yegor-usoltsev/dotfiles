@@ -8,11 +8,6 @@ path=("$HOME/.local/bin" $path)
 if command -v mise >/dev/null 2>&1; then
 	eval "$(mise activate zsh --shims)"
 fi
-{{- if includeTemplate "agentarium-router-enabled" . }}
-
-# The agy launcher must win over the mise shim in non-interactive SSH shells.
-path=("$HOME/.local/bin" $path)
-{{- end }}
 {{- if eq .profile "devbox" }}
 
 # The T3 SSH device probe needs the SDK even without interactive mise activation.

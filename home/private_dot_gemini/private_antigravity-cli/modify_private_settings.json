@@ -8,7 +8,6 @@ settings.update(
     allowNonWorkspaceAccess=True,
     artifactReviewPolicy="always-proceed",
     enableTerminalSandbox=False,
-    modelProvider="gemini",
     toolPermission="always-proceed",
 )
 print(json.dumps(settings, indent=2, ensure_ascii=False))

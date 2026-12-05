@@ -71,15 +71,11 @@ source.update(kind="cliproxy", url=router_url, enabled=True)
 set_router_key(source, "managementKey", "usage-limit-source", source_id)
 
 providers = child(settings, "providerInstances")
-local_bin = {{ joinPath .chezmoi.homeDir ".local" "bin" | toJson }}
 shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
-for driver, binary in {"claudeAgent": f"{shims}/claude", "codex": f"{shims}/codex", "antigravity": f"{local_bin}/agy"}.items():
+for driver, binary in {"claudeAgent": f"{shims}/claude", "codex": f"{shims}/codex", "antigravity": f"{shims}/agy"}.items():
     provider = child(providers, driver)
     provider.update(driver=driver, enabled=True)
     child(provider, "config")["binaryPath"] = binary
-agent = providers["antigravity"]["config"]
-agent["authMethod"] = "gemini-api-key"
-set_router_key(agent, "apiKey", "provider-config", "antigravity", "antigravity", "apiKey")
 {{ end -}}
 
 print(json.dumps(settings, indent=2, ensure_ascii=False))

@@ -118,7 +118,7 @@ jobs:
                 test ! -e "$test_home/$target"
               done
             fi
-            for target in .gemini/antigravity-cli/settings.json .local/bin/agy; do
+            for target in .gemini/antigravity-cli/settings.json; do
               if [ "$PROFILE" = devbox ] && [ "$secrets" = filled ]; then
                 test -f "$test_home/$target"
               else
