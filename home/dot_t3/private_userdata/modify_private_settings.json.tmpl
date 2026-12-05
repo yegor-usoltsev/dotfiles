@@ -57,19 +57,13 @@ if source is None:
 source.update(kind="cliproxy", url=router_url, managementKey={{ dig "aiRouterApiKey" "" .secrets | toJson }}, enabled=True)
 
 providers = child(settings, "providerInstances")
+local_bin = {{ joinPath .chezmoi.homeDir ".local" "bin" | toJson }}
 shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
-for name, binary in {"claudeAgent": "claude", "codex": "codex"}.items():
-    provider = child(providers, name)
-    provider.update(driver=name, enabled=True)
-    child(provider, "config")["binaryPath"] = f"{shims}/{binary}"
-
-agent = child(providers, "antigravity")
-agent.update(driver="antigravity", enabled=True)
-child(agent, "config").update(
-    binaryPath={{ joinPath .chezmoi.homeDir ".local" "bin" "agy" | toJson }},
-    authMethod="gemini-api-key",
-    apiKey={{ dig "aiRouterApiKey" "" .secrets | toJson }},
-)
+for driver, binary in {"claudeAgent": f"{shims}/claude", "codex": f"{shims}/codex", "antigravity": f"{local_bin}/agy"}.items():
+    provider = child(providers, driver)
+    provider.update(driver=driver, enabled=True)
+    child(provider, "config")["binaryPath"] = binary
+providers["antigravity"]["config"].update(authMethod="gemini-api-key", apiKey={{ dig "aiRouterApiKey" "" .secrets | toJson }})
 {{ end -}}
 
 print(json.dumps(settings, indent=2, ensure_ascii=False))

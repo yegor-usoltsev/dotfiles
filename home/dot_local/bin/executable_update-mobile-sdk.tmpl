@@ -28,16 +28,12 @@ android sdk install cmdline-tools/latest platform-tools emulator \
 # AVDs outlive the versioned SDK installation. Restore only images they use.
 avd_home="${ANDROID_AVD_HOME:-${ANDROID_USER_HOME:-$HOME/.android}/avd}"
 shopt -s nullglob
-avd_configs=("$avd_home"/*.avd/config.ini)
-if ((${#avd_configs[@]})); then
-	while IFS= read -r image; do
-		if [[ ! -f "$sdk/$image/package.xml" ]]; then
-			android sdk install "$image"
-		fi
-	done < <(
-		sed -nE 's#^image\.sysdir\.1[[:space:]]*=[[:space:]]*(system-images/[^/[:space:]]+/[^/[:space:]]+/[^/[:space:]]+)/?[[:space:]]*$#\1#p' "${avd_configs[@]}" | sort -u
-	)
-fi
+for config in "$avd_home"/*.avd/config.ini; do
+	image=$(sed -nE 's#^image\.sysdir\.1[[:space:]]*=[[:space:]]*(system-images/[^/[:space:]]+/[^/[:space:]]+/[^/[:space:]]+)/?[[:space:]]*$#\1#p' "$config")
+	if [[ -n "$image" && ! -f "$sdk/$image/package.xml" ]]; then
+		android sdk install "$image"
+	fi
+done
 
 android sdk update
 # The SDK manager adds executables after mise installs the command-line tools.
