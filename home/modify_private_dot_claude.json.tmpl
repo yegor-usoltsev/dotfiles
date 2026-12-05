@@ -4,7 +4,8 @@ import sys
 
 exa_api_key = {{ dig "exaApiKey" "" .secrets | toJson }}
 
-config = json.loads(sys.stdin.read().strip() or "{}") or {}
+source = sys.stdin.read()
+config = json.loads(source.strip() or "{}") or {}
 if config.get("mcpServers") is None:
     config["mcpServers"] = {}
 config["mcpServers"]["exa"] = {
@@ -12,4 +13,4 @@ config["mcpServers"]["exa"] = {
     "url": "https://mcp.exa.ai/mcp",
     "headers": {"x-api-key": exa_api_key},
 }
-print(json.dumps(config, indent=2, ensure_ascii=False))
+sys.stdout.write(json.dumps(config, indent=2, ensure_ascii=False) + ("\n" if source.endswith("\n") else ""))
