@@ -1,6 +1,8 @@
 #!/usr/bin/env -S uv run --quiet --no-project --no-managed-python --offline --script
 # The user, VS Code Remote-SSH and OrbStack add their own hosts to this file;
-# only the marked block belongs to the dotfiles.
+# only the marked block belongs to the dotfiles. A new block goes first so its
+# Host * settings win; an existing block keeps its place, so entries deliberately
+# kept above it, such as Agentarium's pinned peers, still override it.
 import sys
 
 darwin = {{ if eq .chezmoi.os "darwin" }}True{{ else }}False{{ end }}
@@ -42,8 +44,6 @@ if BEGIN in lines and END in lines[lines.index(BEGIN) :]:
     end = lines.index(END, start)
     lines[start : end + 1] = block
 else:
-    # Agentarium's host key pins must win over the general Host * settings.
-    insert_at = 1 if darwin and lines[:1] == ["Include ~/.ssh/agentarium.conf"] else 0
-    lines[insert_at:insert_at] = block + ([""] if lines[insert_at:] else [])
+    lines = block + ([""] + lines if lines else [])
 
 sys.stdout.write("\n".join(lines) + "\n")

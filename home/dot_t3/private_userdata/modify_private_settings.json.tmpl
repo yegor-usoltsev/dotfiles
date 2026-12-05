@@ -60,10 +60,6 @@ def set_router_key(config, field, slot, *parts):
 
 router_url = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
 source_id = f"cliproxy-{urlsplit(router_url).netloc}"
-sources = settings.get("usageLimitSources")
-# Repair the one-source array written by the previous devbox template.
-if isinstance(sources, list) and len(sources) == 1 and sources[0].get("url") == router_url:
-    settings["usageLimitSources"] = {source_id: sources[0]}
 sources = child(settings, "usageLimitSources")
 source_id = next((key for key, item in sources.items() if item.get("kind") == "cliproxy" and item["url"].rstrip("/") == router_url), source_id)
 source = child(sources, source_id)
