@@ -43,6 +43,15 @@ storage_cleanup.update(
 
 {{ if includeTemplate "agentarium-router-enabled" . -}}
 settings.setdefault("defaultRuntimeMode", "full-access")
+router_url = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
+sources = settings.get("usageLimitSources") or []
+source = next((item for item in sources if item.get("kind") == "cliproxy" and item["url"].rstrip("/") == router_url), None)
+if source is None:
+    source = {"kind": "cliproxy", "url": router_url}
+    sources.append(source)
+source.update(managementKey={{ dig "aiRouterApiKey" "" .secrets | toJson }}, enabled=True)
+settings["usageLimitSources"] = sources
+
 providers = child(settings, "providerInstances")
 shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
 for name, binary in {"claudeAgent": "claude", "codex": "codex"}.items():
