@@ -3,6 +3,7 @@
 # and project overrides changed in Settings.
 import json
 import sys
+from urllib.parse import urlsplit
 
 
 def child(parent, key):
@@ -44,13 +45,16 @@ storage_cleanup.update(
 {{ if includeTemplate "agentarium-router-enabled" . -}}
 settings.setdefault("defaultRuntimeMode", "full-access")
 router_url = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
-sources = settings.get("usageLimitSources") or []
-source = next((item for item in sources if item.get("kind") == "cliproxy" and item["url"].rstrip("/") == router_url), None)
+source_id = f"cliproxy-{urlsplit(router_url).netloc}"
+sources = settings.get("usageLimitSources")
+# Repair the one-source array written by the previous devbox template.
+if isinstance(sources, list) and len(sources) == 1 and sources[0].get("url") == router_url:
+    settings["usageLimitSources"] = {source_id: sources[0]}
+sources = child(settings, "usageLimitSources")
+source = next((item for item in sources.values() if item.get("kind") == "cliproxy" and item["url"].rstrip("/") == router_url), None)
 if source is None:
-    source = {"kind": "cliproxy", "url": router_url}
-    sources.append(source)
-source.update(managementKey={{ dig "aiRouterApiKey" "" .secrets | toJson }}, enabled=True)
-settings["usageLimitSources"] = sources
+    source = sources.setdefault(source_id, {})
+source.update(kind="cliproxy", url=router_url, managementKey={{ dig "aiRouterApiKey" "" .secrets | toJson }}, enabled=True)
 
 providers = child(settings, "providerInstances")
 shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
