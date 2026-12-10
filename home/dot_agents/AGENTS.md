@@ -31,7 +31,7 @@ magick shot.png -quality 85 shot.webp
 ffmpeg -i rec.mov -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k rec.mp4
 ```
 
-Start other agents only when I ask for them or a skill I invoked, such as autopilot, calls for them. One agent writes to a checkout or a PR branch at a time, so an agent that opened a PR stops pushing to it once another handles its review; parallel writers get their own git worktrees. Read another checkout's code with `git show <ref>:<path>` or `git grep <ref>`; never switch its branch. When a model hits its usage limit, rerun its work on another model instead of waiting.
+Start other agents only when I ask for them or a skill I invoked, such as autopilot, calls for them. One agent writes to a checkout or a PR branch at a time, so an agent that opened a PR stops pushing to it once another handles its review; parallel writers get their own git worktrees. Read another checkout's code with `git show <ref>:<path>` or `git grep <ref>`; never switch its branch.
 
 For code review, follow `review-loop`, including for bot findings and on T3 wake-ups. Its autonomous review budget survives pushes, notifications and handoffs. Only I can authorize an extension or a paused reviewer's restart.
 
