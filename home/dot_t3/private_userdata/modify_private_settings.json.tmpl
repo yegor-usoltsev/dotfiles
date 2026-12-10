@@ -73,8 +73,14 @@ source.update(kind="cliproxy", url=router_url, enabled=True)
 set_router_key(source, "managementKey", "usage-limit-source", source_id)
 
 providers = child(settings, "providerInstances")
-shims = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" "shims" | toJson }}
-for driver, binary in {"claudeAgent": f"{shims}/claude", "codex": f"{shims}/codex", "antigravity": f"{shims}/agy"}.items():
+mise_dir = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" | toJson }}
+binaries = {
+    "claudeAgent": f"{mise_dir}/shims/claude",
+    "codex": f"{mise_dir}/shims/codex",
+    # T3 changes HOME for `agy usage`, which makes mise reject the global config.
+    "antigravity": f"{mise_dir}/installs/aqua-google-antigravity-antigravity-cli/latest/agy",
+}
+for driver, binary in binaries.items():
     provider = child(providers, driver)
     provider.update(driver=driver, enabled=True)
     child(provider, "config")["binaryPath"] = binary
