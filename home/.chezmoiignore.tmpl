@@ -39,8 +39,11 @@
 .claude/**
 {{- end }}
 {{- if not (includeTemplate "agentarium-router-enabled" .) }}
-.gemini
-.gemini/**
+.gemini/antigravity-cli
+.gemini/antigravity-cli/**
+{{- end }}
+{{- if not (dig "exaApiKey" "" .secrets) }}
+.gemini/config/mcp_config.json
 {{- end }}
 {{- if eq .chezmoi.os "darwin" }}
 .bash_profile
@@ -80,6 +83,8 @@ Library/**
 .agents/**
 .codex
 .codex/**
+.gemini
+.gemini/**
 .chezmoiscripts/20-agent-browser.sh
 .local/bin/update-browser
 .t3
