@@ -111,11 +111,11 @@ yt-dlp = "latest"
 
 # Coding tools; allow dependency builds needed by native binaries.
 {{- if ne .profile "server" }}
+"npm:@opencode/cli" = { version = "latest", allow_builds = true }
 "npm:@openai/codex" = { version = "latest", allow_builds = true }
 {{- if eq .profile "devbox" }}
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = true }
 "aqua:google-antigravity/antigravity-cli" = "latest"
-"npm:@opencode/cli" = { version = "latest", allow_builds = true }
 {{- end }}
 "npm:agent-browser" = { version = "latest", allow_builds = true }
 "npm:agent-device" = { version = "latest", allow_builds = true }
