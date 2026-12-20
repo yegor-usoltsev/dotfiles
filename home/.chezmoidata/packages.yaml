@@ -1,7 +1,6 @@
 packages:
   # Third-party taps; Homebrew loads them only once trusted.
-  taps:
-    - "abue-ammar/tinycast"
+  taps: []
   brews:
     - "blueutil"
     # mise only has a Linux build of btop (aqua:aristocratos/btop).
