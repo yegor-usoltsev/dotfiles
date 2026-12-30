@@ -20,7 +20,7 @@ macOS uses `workstation`; Linux accepts only `server` or `devbox`. New targets e
 
 Never commit secrets, private keys or generated configuration. Never put secrets in argv. Shell scripts read them at runtime with `"$CHEZMOI_EXECUTABLE" --config "$CHEZMOI_CONFIG_FILE" dump-config`; modify scripts use rendered constants below. Docker registry logins on Linux belong to Ansible.
 
-GitHub's shared token needs `repo`, `read:org`, `workflow` and `read:packages`. Ansible maps `{github,gitea,drone,docker,flint}_cli_token` to the corresponding `<service>Token`, `ai_router_api_key` to `aiRouterApiKey`, `exa_api_key` to `exaApiKey`, and `cloudflare_account_id`/`cloudflare_api_token` to `cloudflareAccountId`/`cloudflareApiToken`. Bitwarden service tokens use `fleet-cli`; ai-router uses `API Key 1`, `exa.ai (search)` uses `API Key`, and Cloudflare uses `Account ID`/`API Token`. New GitHub/Gitea tokens use the label `fleet-cli`.
+GitHub's shared token needs `repo`, `read:org`, `workflow` and `read:packages`. Ansible maps `{github,gitea,docker,flint}_cli_token` to the corresponding `<service>Token`, `exa_api_key` to `exaApiKey`, and `cloudflare_account_id`/`cloudflare_api_token` to `cloudflareAccountId`/`cloudflareApiToken`. Bitwarden service tokens use `fleet-cli`; `exa.ai (search)` uses `API Key`, and Cloudflare uses `Account ID`/`API Token`. New GitHub/Gitea tokens use the label `fleet-cli`.
 
 Exa MCP uses `x-api-key` without `?login`. Claude Code reads user-scoped MCP entries from `~/.claude.json`, not `~/.claude/settings.json`.
 
@@ -89,7 +89,7 @@ Homebrew/apt own bootstrap prerequisites, native libraries and system integratio
 
 `~/.agents` is authoritative for global rules and skills; Claude, Codex and Antigravity (`~/.gemini/config`) use symlinks. Leave `~/.codex/skills` alone: it contains Codex's `.system` tree. Application-owned configuration is patched, not replaced. Third-party skills come from upstream through `home/.chezmoiexternal.toml`; never copy them into source state. Every local skill is model-invocable, and its `description` names English trigger words and says "in any language"; the repository holds no Cyrillic. The global media rule was tested on GitHub, Gitea 28 and Flint: GitHub rejects AVIF uploads and drops `<video>` unless it points at its own uploads, Gitea strips `<audio>` and rejects `.weba`, `.ogg` and `.opus`, and Safari plays AV1 only with a hardware decoder. Claude keeps telemetry on because `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` also stop feature-flag fetching.
 
-Codex on macOS uses the production ai-router. Both workstations and devboxes install Codex and OpenCode through mise. Ubuntu devboxes also install Claude Code and Antigravity. Agentarium passes `aiRouterUrl` (the HTTPS origin, without `/v1`) and its machine-scoped `aiRouterApiKey` in the provisioned devbox data. Both values opt in to gateway routing for Codex and Claude Code, Antigravity's unsandboxed CLI settings, and the T3 provider instances. Antigravity signs in to Google directly and never goes through the gateway: Google suspended the account connected to CPA for a Terms of Service violation. T3 launches Claude and Codex through mise shims. For Antigravity, use the binary under mise's `latest` symlink: T3 runs `agy usage` with a private `HOME`, under which the shim rejects the global mise config. T3's Antigravity ACP process uses its own profile and follows T3's runtime mode; it does not read the CLI's settings file.
+Both workstations and devboxes install Codex and OpenCode through mise. Ubuntu devboxes also install Claude Code and Antigravity, and get Antigravity's unsandboxed CLI settings and the T3 provider instances. Codex, Claude Code and Antigravity use their own logins on every machine, never a gateway: Anthropic forbids it for consumer subscriptions, and Google suspended an account over it. T3 launches Claude and Codex through mise shims. For Antigravity, use the binary under mise's `latest` symlink: T3 runs `agy usage` with a private `HOME`, under which the shim rejects the global mise config. T3's Antigravity ACP process uses its own profile and follows T3's runtime mode; it does not read the CLI's settings file.
 
 Apple Silicon workstations get a LaunchAgent that sets `EXPO_DEVICE_HUB_EMULATOR_EXTRA_ARGS=-gpu host`, so emulators that T3's Device Hub starts render through Metal instead of SwiftShader. Applying it loads the agent for the current login session; T3 picks the variable up on its next start. Remove the agent and its script once stable T3 passes the flag itself (GEN-20).
 
@@ -115,7 +115,7 @@ profile = "workstation"
 screenshotsPath = "/tmp/Screenshots"
 [data.secrets]
 EOF_CONFIG
-for key in aiRouterApiKey sshPrivateKey sshPublicKey githubToken giteaToken droneToken dockerToken cloudflareAccountId cloudflareApiToken flintToken; do
+for key in sshPrivateKey sshPublicKey githubToken giteaToken dockerToken cloudflareAccountId cloudflareApiToken flintToken; do
 	printf '%s = "placeholder"\n' "$key" >> "$tmp/chezmoi.toml"
 done
 chezmoi --source "$PWD" --destination "$tmp/home" --cache "$tmp/cache" \

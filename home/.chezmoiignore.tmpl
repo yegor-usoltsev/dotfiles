@@ -24,7 +24,7 @@
 {{- if not (or $github $gitea (dig "dockerToken" "" .secrets)) }}
 .chezmoiscripts/darwin/40-docker-login.sh
 {{- end }}
-{{- if or (eq .profile "server") (not (or (dig "droneToken" "" .secrets) (dig "cloudflareApiToken" "" .secrets))) }}
+{{- if or (eq .profile "server") (not (dig "cloudflareApiToken" "" .secrets)) }}
 .config/shell/credentials.sh
 {{- end }}
 {{- if or (eq .profile "server") (not (dig "flintToken" "" .secrets)) }}
@@ -37,8 +37,6 @@
 {{- if ne .profile "devbox" }}
 .claude
 .claude/**
-{{- end }}
-{{- if not (includeTemplate "agentarium-router-enabled" .) }}
 .gemini/antigravity-cli
 .gemini/antigravity-cli/**
 {{- end }}

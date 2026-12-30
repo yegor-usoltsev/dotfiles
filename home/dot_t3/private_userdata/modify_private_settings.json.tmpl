@@ -3,11 +3,6 @@
 # and project overrides changed in Settings.
 import json
 import sys
-{{- if includeTemplate "agentarium-router-enabled" . }}
-from base64 import urlsafe_b64encode
-from pathlib import Path
-from urllib.parse import urlsplit
-{{- end }}
 
 
 def child(parent, key):
@@ -46,28 +41,7 @@ storage_cleanup.update(
     worktreeUnchanged=True,  # Also delete worktrees without changes
 )
 
-{{ if includeTemplate "agentarium-router-enabled" . -}}
-# T3 stores the literal in a private slot, then replaces it in JSON with a mask.
-# Preserve that mask only while the slot still contains the configured credential.
-router_key = {{ dig "aiRouterApiKey" "" .secrets | toJson }}
-secret_dir = Path({{ .chezmoi.homeDir | toJson }}) / ".t3/userdata/secrets"
-
-
-def set_router_key(config, field, slot, *parts):
-    encoded = [urlsafe_b64encode(part.encode()).decode().rstrip("=") for part in parts]
-    path = secret_dir / ("-".join([slot, *encoded]) + ".bin")
-    if config.get(field) == "••••••" and path.is_file() and path.read_bytes() == router_key.encode():
-        return
-    config[field] = router_key
-
-router_url = {{ dig "aiRouterUrl" "" .secrets | trimSuffix "/" | toJson }}
-source_id = f"cliproxy-{urlsplit(router_url).netloc}"
-sources = child(settings, "usageLimitSources")
-source_id = next((key for key, item in sources.items() if item.get("kind") == "cliproxy" and item["url"].rstrip("/") == router_url), source_id)
-source = child(sources, source_id)
-source.update(kind="cliproxy", url=router_url, enabled=True)
-set_router_key(source, "managementKey", "usage-limit-source", source_id)
-
+{{ if eq .profile "devbox" -}}
 providers = child(settings, "providerInstances")
 mise_dir = {{ joinPath .chezmoi.homeDir ".local" "share" "mise" | toJson }}
 binaries = {
