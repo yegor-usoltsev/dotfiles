@@ -1,3 +1,0 @@
-{{- if and (eq .profile "devbox") (dig "aiRouterUrl" "" .secrets) (dig "aiRouterApiKey" "" .secrets) -}}
-true
-{{- end -}}

@@ -37,8 +37,6 @@
 {{- if ne .profile "devbox" }}
 .claude
 .claude/**
-{{- end }}
-{{- if not (includeTemplate "agentarium-router-enabled" .) }}
 .gemini/antigravity-cli
 .gemini/antigravity-cli/**
 {{- end }}
