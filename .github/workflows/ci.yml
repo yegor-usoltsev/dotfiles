@@ -77,7 +77,6 @@ jobs:
           sshPublicKey = "$secret"
           githubToken = "$secret"
           giteaToken = "$secret"
-          droneToken = "$secret"
           dockerToken = "$secret"
           cloudflareAccountId = "$secret"
           cloudflareApiToken = "$secret"
