@@ -58,7 +58,7 @@ Library/**
 .local/bin/mp4
 .chezmoiscripts/darwin/**
 {{- end }}
-{{- if not (and (eq .chezmoi.os "linux") (eq .chezmoi.arch "arm64") (ne .profile "server")) }}
+{{- if not (and (eq .chezmoi.os "linux") (ne .profile "server")) }}
 .agent-browser/config.json
 {{- end }}
 {{- if or (not (dig "sshPrivateKey" "" .secrets)) (not (dig "sshPublicKey" "" .secrets)) }}
