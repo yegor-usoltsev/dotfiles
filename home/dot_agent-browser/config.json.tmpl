@@ -1,3 +1,7 @@
 {
+{{- if eq .chezmoi.arch "arm64" }}
   "executablePath": {{ printf "%s/.local/bin/chromium" .chezmoi.homeDir | toJson }}
+{{- else }}
+  "args": "--enable-gpu"
+{{- end }}
 }

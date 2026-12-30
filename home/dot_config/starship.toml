@@ -20,7 +20,6 @@ $battery\
 $time\
 $status\
 $os\
-$container\
 $netns\
 $shell\
 $character"""
